@@ -171,11 +171,13 @@ jobs:
         pwd
         git clone https://github.com/IBM/aihwkit.git
         cd aihwkit
-        # aihwkit uses the setuptools.build_meta backend, so pip --config-settings
-        # never reach the scikit-build-core setuptools plugin; use its env var instead.
+        # fix to solve error setuptools editable installs require editable.mode = 'inplace'
         export SKBUILD_EDITABLE_MODE=inplace
-        pip install -e .
-        pip install -e ".[dev]"
+        # CMake's `import torch` probe can't see the torch installed in this conda env.
+        # --no-build-isolation skips installing [build-system].requires, so install them from pyproject.toml.
+        python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml','rb'))['build-system']['requires']))" > build-requires.txt
+        pip install -r build-requires.txt
+        pip install --no-build-isolation -e ".[dev]"
         conda install -c conda-forge openblas -y
         make build_inplace
         export PYTHONPATH=$(pwd)/src
