@@ -171,8 +171,11 @@ jobs:
         pwd
         git clone https://github.com/IBM/aihwkit.git
         cd aihwkit
-        pip install -e . --config-settings editable.mode=inplace
-        pip install -e ".[dev]" --config-settings editable.mode=inplace
+        # aihwkit uses the setuptools.build_meta backend, so pip --config-settings
+        # never reach the scikit-build-core setuptools plugin; use its env var instead.
+        export SKBUILD_EDITABLE_MODE=inplace
+        pip install -e .
+        pip install -e ".[dev]"
         conda install -c conda-forge openblas -y
         make build_inplace
         export PYTHONPATH=$(pwd)/src
