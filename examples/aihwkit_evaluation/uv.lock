@@ -20,6 +20,7 @@ dependencies = [
     { name = "torchvision" },
     { name = "tqdm" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/cf/69/a2c61897eae27dca5fcb62e55dad93edad1bdebdffd67e0e000e41fd768e/aihwkit-1.2.0.tar.gz", hash = "sha256:288b00aed52a99f578a2e7ac46fdbf2a9f07e4780c4307eae5827558f1bf2cba", size = 689594, upload-time = "2026-10-26T10:28:14.275Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/29/87/f89dcef8d47930a02336e0ddd909f4a004372c25811dd80a59ed40528173/aihwkit-1.2.0-cp312-cp312-macosx_26_0_arm64.whl", hash = "sha256:e01ccb786fc33fa09d882733f20b196304ace3a5143ae8ee9f9e6b1ed389a1bb", size = 9374899, upload-time = "2026-10-21T11:24:43.344Z" },
     { url = "https://files.pythonhosted.org/packages/0d/fb/479ed289336609bb77a873e4c6a0072c0ad547efb9f41701c76acaf00bea/aihwkit-1.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:69d2088e08dd66625cbc0f307438f205c9bf47320d43d6d44c592ec47c7af340", size = 13769280, upload-time = "2026-10-21T11:24:48.64Z" },
@@ -57,11 +58,11 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "black", marker = "extra == 'dev'", specifier = "==26.10.0" },
+    { name = "black", marker = "extra == 'dev'", specifier = "==26.10.1" },
     { name = "datasets", marker = "extra == 'huggingface'" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = "==2.4.0" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = "==2.4.1" },
     { name = "pycodestyle", marker = "extra == 'dev'", specifier = "==2.15.0" },
-    { name = "pylint", marker = "extra == 'dev'", specifier = "==4.1.2" },
+    { name = "pylint", marker = "extra == 'dev'", specifier = "==4.1.5" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "torch" },
     { name = "tqdm" },
@@ -372,11 +373,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.2.4"
+version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz", hash = "sha256:c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d", size = 652444, upload-time = "2026-10-19T01:57:51.001Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz", hash = "sha256:143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1", size = 742199, upload-time = "2026-11-22T02:15:03.187Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl", hash = "sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e", size = 162475, upload-time = "2026-10-19T01:57:49.419Z" },
+    { url = "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl", hash = "sha256:f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979", size = 244553, upload-time = "2026-11-22T02:15:01.667Z" },
 ]
 
 [[package]]
