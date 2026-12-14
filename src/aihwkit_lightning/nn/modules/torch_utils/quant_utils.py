@@ -49,7 +49,7 @@ class UniformQuantize(Function):
         Returns:
             torch.Tensor: Quantized input.
         """
-        skip_rounding = skip_rounding or bool(os.environ.get("_AIHWKIT_NO_ROUNDING", False))
+        skip_rounding = skip_rounding or bool(os.environ.get("_AIHWKIT_NO_ROUNDING", None))
         ctx.learn_res = learn_res  # type: ignore[attr-defined]
         # Compute 1 / states if the number of states are provided
         alpha = 2 * bound
@@ -80,9 +80,9 @@ class UniformQuantize(Function):
         if not skip_rounding:
             output = output.round()
         else:
-            is_testing = os.environ.get("AIHWKIT_TESTING", False)
+            is_testing = os.environ.get("AIHWKIT_TESTING", None)
             if not is_testing:
-                if os.environ.get("_AIHWKIT_NO_ROUNDING", False):
+                if os.environ.get("_AIHWKIT_NO_ROUNDING", None):
                     del os.environ["_AIHWKIT_NO_ROUNDING"]
                     assert (
                         is_testing

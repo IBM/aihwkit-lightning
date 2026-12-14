@@ -109,7 +109,7 @@ class AnalogLinear(Linear, AnalogLayerBase):
             )
         # apply_out_quantization entails out_bound > 0
 
-        triton_enabled = os.environ.get("AIHWKIT_USE_TRITON", False)
+        triton_enabled = os.environ.get("AIHWKIT_USE_TRITON", None)
         if triton_enabled and not TRITON_AVAIL:
             warning("AIHWKIT_USE_TRITON is set, but triton is not installed")
         if TRITON_AVAIL and triton_enabled:

@@ -314,7 +314,7 @@ class _AnalogConvNd(AnalogLayerBase, _ConvNd):
         )
 
         modified_weights = modified_weights.view(self.out_channels, -1)
-        triton_enabled = os.environ.get("AIHWKIT_USE_TRITON", False)
+        triton_enabled = os.environ.get("AIHWKIT_USE_TRITON", None)
         if TRITON_AVAIL and triton_enabled:
             self.upper_end_of_slices = self.upper_end_of_slices.to(device=modified_weights.device)
             out = TritonLinear.apply(
@@ -784,7 +784,7 @@ class AnalogConv3d(_AnalogConvNd):
         inp_ = inp_.transpose(-1, -2).contiguous()
 
         modified_weights = modified_weights.view(self.out_channels, -1)
-        triton_enabled = os.environ.get("AIHWKIT_USE_TRITON", False)
+        triton_enabled = os.environ.get("AIHWKIT_USE_TRITON", None)
         if TRITON_AVAIL and triton_enabled:
             self.upper_end_of_slices = self.upper_end_of_slices.to(device=modified_weights.device)
             out = TritonLinear.apply(

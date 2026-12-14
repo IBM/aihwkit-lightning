@@ -521,8 +521,7 @@ class TritonLinear(Function):
             return (triton.cdiv(out_size, meta["BLOCK_SIZE_OUT"]),)
 
         # for some tests, we skip rounding
-        skip_rounding = os.environ.get("_AIHWKIT_NO_ROUNDING", False)
-        skip_rounding = skip_rounding == "1"
+        skip_rounding = os.environ.get("_AIHWKIT_NO_ROUNDING") == "1"
 
         if (
             (training and rpu_config.modifier.noise_type != WeightNoiseInjectionType.NONE)
@@ -717,7 +716,7 @@ class TritonLinear(Function):
             assert inp_res > 0, "resolution is <= 0"
 
         # for some tests, we skip rounding
-        skip_rounding = os.environ.get("_AIHWKIT_NO_ROUNDING", False)
+        skip_rounding = os.environ.get("_AIHWKIT_NO_ROUNDING", None)
 
         # input gradient
         inp: Tensor  # type: ignore[no-redef]
